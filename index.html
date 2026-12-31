@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Client</title>
+<meta name="description" content="Dark Client: launcher y cliente gratuito para Java Edition 1.8.9, con HUD movible y opciones de rendimiento.">
+<style>
+  :root { --bg: #0d0d13; --panel: #171720; --line: #2a2a38; --text: #ececf4; --soft: #a9a9bd; --accent: #a56bff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+  .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+  a { color: #c4a0ff; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; padding: 22px 0; }
+  .brand { font-weight: 700; letter-spacing: .02em; }
+  .brand span { color: var(--accent); }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin: 48px 0 16px; max-width: 16ch; text-wrap: balance; }
+  h2 { font-size: 27px; line-height: 1.25; margin: 0 0 14px; }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  p { margin: 0 0 14px; max-width: 66ch; }
+  .lead { font-size: 19px; color: var(--soft); }
+  .status { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 24px 0 36px; }
+  .status p { margin: 0; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  figure { margin: 0; }
+  figcaption { color: var(--soft); font-size: 14px; margin-top: 8px; }
+  section { padding: 56px 0 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 40px; }
+  .cols p { color: var(--soft); margin: 0; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; align-items: start; margin-top: 28px; }
+  .english { background: var(--panel); border-radius: 10px; padding: 30px; margin-top: 64px; }
+  .english ul { margin: 0; padding-left: 20px; }
+  .english li { margin-bottom: 8px; max-width: 70ch; }
+  footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 24px 0 48px; color: var(--soft); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span>DARK</span> CLIENT</div>
+    <nav>
+      <a href="#funciones">Funciones</a>
+      <a href="#cuenta">Tu cuenta</a>
+      <a href="#english" lang="en">English</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Tu HUD, tus ajustes, más FPS</h1>
+    <p class="lead">Dark Client es un launcher y cliente gratuito para Java Edition 1.8.9 en Windows de 64 bits. Instala el juego, inicia sesión con tu cuenta de Microsoft y lo abre.</p>
+    <div class="status"><p><strong>En desarrollo.</strong> La descarga se publicará aquí cuando se apruebe el inicio de sesión de la app.</p></div>
+    <figure>
+      <img src="juego.png" width="854" height="480" alt="Partida con el HUD de Dark Client: FPS, coordenadas, teclas, CPS, efectos y armadura">
+      <figcaption>HUD de Dark Client en una partida de un jugador.</figcaption>
+    </figure>
+
+    <section id="funciones">
+      <h2>31 módulos que enciendes y apagas</h2>
+      <div class="cols">
+        <div><h3>HUD movible</h3><p>FPS, coordenadas, teclas, CPS, ping, armadura, efectos, brújula y más. Arrastra cada elemento y cambia su tamaño y color.</p></div>
+        <div><h3>Rendimiento</h3><p>Gráficos rápidos, menos mobs ocultos en pantalla y límite de FPS en segundo plano. Al apagar «Más FPS» vuelven tus gráficos.</p></div>
+        <div><h3>Visual</h3><p>Zoom, mira personalizada, borde de bloque, hora del cielo y brillo.</p></div>
+      </div>
+      <div class="shots">
+        <figure>
+          <img src="menu.png" width="854" height="480" alt="Menú de Dark Client con la categoría Rendimiento abierta">
+          <figcaption>El menú se abre con Shift derecho.</figcaption>
+        </figure>
+        <figure>
+          <img src="app.png" width="880" height="540" alt="Ventana de la app con los botones Iniciar sesión con Microsoft e Instalar">
+          <figcaption>La app para Windows.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="cuenta">
+      <h2>Necesitas tener el juego comprado</h2>
+      <p>Dark Client comprueba que tu cuenta de Microsoft tiene Java Edition antes de dejarte jugar. No sirve para jugar sin comprarlo.</p>
+      <p>La contraseña se escribe solo en la página de Microsoft: la app no la ve. La sesión se guarda cifrada en tu PC. Sin internet, solo puede jugar una cuenta que ya se comprobó en ese mismo PC.</p>
+      <p>Los archivos del juego se descargan de los servidores oficiales de Mojang. Forge y Java se descargan de los sitios de sus proyectos.</p>
+    </section>
+
+    <section class="english" id="english" lang="en">
+      <h2>About Dark Client</h2>
+      <p>Dark Client is a free Windows launcher and client mod for Java Edition 1.8.9. It adds a movable HUD, zoom and performance options.</p>
+      <ul>
+        <li>Players sign in with their own Microsoft account. The app never sees the password.</li>
+        <li>The app checks that the account owns Java Edition before the game can start.</li>
+        <li>Without an internet connection, only an account already verified on that computer can start the game.</li>
+        <li>Game files come from Mojang's official servers. Dark Client does not host or redistribute them.</li>
+        <li>The session is stored encrypted on the player's computer.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p lang="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+    <p>Dark Client no es un producto oficial de Minecraft y no está aprobado por Mojang o Microsoft ni asociado con ellos.</p>
+  </footer>
+</div>
+</body>
+</html>
