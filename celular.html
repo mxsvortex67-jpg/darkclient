@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Client en celular y tablet</title>
+<link rel="icon" type="image/png" href="icono.png">
+<meta name="description" content="Cómo usar Dark Client en Android, iPhone y iPad: paquete para Bedrock y mod para Java.">
+<style>
+  :root { --bg: #0d0916; --panel: #1d1631; --line: #2e2444; --text: #f1f0f5; --soft: #a3a3ad; --accent: #b48cff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+  .wrap { width: min(760px, 100% - 40px); margin-inline: auto; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  header img { width: 36px; height: 36px; }
+  header a { color: var(--text); text-decoration: none; font-weight: 700; }
+  h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.15; margin: 40px 0 12px; text-wrap: balance; }
+  h2 { font-size: 25px; line-height: 1.25; margin: 48px 0 12px; }
+  h3 { font-size: 18px; margin: 28px 0 6px; }
+  p, li { max-width: 66ch; }
+  p { margin: 0 0 14px; }
+  .lead, .note { color: var(--soft); }
+  ol, ul { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 8px; }
+  .get { display: inline-block; background: #f4f4f5; color: #111113; font-weight: 700; text-decoration: none; padding: 13px 22px; border-radius: 6px; margin: 6px 0 14px; }
+  .table { overflow-x: auto; margin: 24px 0; }
+  table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 16px; }
+  th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--soft); font-weight: 600; }
+  footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 20px 0 44px; color: var(--soft); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="icono.png" alt=""><a href="./">Dark Client</a></header>
+  <main>
+    <h1>Dark Client en celular y tablet</h1>
+    <p class="lead">Hay dos caminos, según el Minecraft que tengas comprado. No hacen lo mismo.</p>
+    <div class="table"><table>
+      <tr><th>Tu juego</th><th>Funciona en</th><th>Qué recibes</th></tr>
+      <tr><td>Bedrock</td><td>Android, iPhone, iPad, Windows</td><td>Fondo del menú, título, mira y barra de Dark Client</td></tr>
+      <tr><td>Java</td><td>Android; iPhone y iPad con pasos extra</td><td>El mod completo: HUD, menú, cosméticos y módulos</td></tr>
+    </table></div>
+
+    <h2 id="bedrock">Bedrock: paquete de recursos</h2>
+    <p>Bedrock no admite mods como los de Java. Por eso este paquete solo cambia el aspecto: no trae HUD, módulos ni cosméticos.</p>
+    <p><a class="get" href="DarkClient.mcpack" download>Descargar DarkClient.mcpack</a></p>
+    <h3>Android y Windows</h3>
+    <ol><li>Descarga el archivo y tócalo. Elige abrirlo con Minecraft.</li><li>Espera al aviso de que terminó la importación.</li><li>Entra en Ajustes, Recursos globales, y activa Dark Client.</li></ol>
+    <h3>iPhone y iPad</h3>
+    <ol><li>Descarga el archivo con Safari. Queda en la app Archivos, en Descargas.</li><li>Tócalo, pulsa Compartir y elige Minecraft.</li><li>Entra en Ajustes, Recursos globales, y activa Dark Client.</li></ol>
+
+    <h2 id="java">Java: el mod completo</h2>
+    <p>Necesitas una app que abra Minecraft Java en el celular y una cuenta de Microsoft con Java comprado. Una de código abierto es Amethyst, que no es nuestra.</p>
+    <p><a class="get" href="DarkClient-1.21.1.jar" download>Descargar el mod para 1.21.1</a><br><a href="DarkClient-1.20.1.jar" download>Mod para 1.20.1</a>, más ligera para celulares con poca memoria.</p>
+    <h3>Android</h3>
+    <ol><li>Instala <a href="https://github.com/AngelAuraMC/Amethyst-Android">Amethyst para Android</a> desde su página.</li><li>Inicia sesión allí con tu cuenta de Microsoft.</li><li>Crea un perfil de Fabric para Minecraft 1.21.1 y ábrelo una vez.</li><li>Copia el archivo del mod en la carpeta <strong>mods</strong> de ese perfil.</li><li>Abre el juego. El menú se abre con Shift derecho: añade ese botón a los controles en pantalla.</li></ol>
+    <h3>iPhone y iPad</h3>
+    <p><a href="https://github.com/AngelAuraMC/Amethyst-iOS">Amethyst para iOS</a> no está en la App Store. Se instala desde un computador y, según tu versión de iOS, hay que activar más permisos. Sigue la guía de su página. Después, los pasos del mod son los mismos que en Android.</p>
+
+    <h2>Antes de empezar</h2>
+    <ul><li>Todavía no hemos probado estos archivos en todos los celulares. Si algo falla, escríbenos con el modelo y la versión del juego.</li><li>La app de Dark Client para instalar y actualizar todo es solo para Windows de 64 bits.</li><li>La presencia de Discord solo funciona en Windows.</li></ul>
+  </main>
+  <footer><p>Dark Client no es un producto oficial de Minecraft y no está aprobado por Mojang o Microsoft ni asociado con ellos.</p></footer>
+</div>
+</body>
+</html>

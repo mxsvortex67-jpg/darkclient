@@ -7,133 +7,121 @@
 <link rel="icon" type="image/png" href="icono.png">
 <meta property="og:title" content="Dark Client">
 <meta property="og:image" content="https://mxsvortex67-jpg.github.io/darkclient/banner.jpg">
-<meta name="description" content="Dark Client: launcher y cliente gratuito para Java Edition 1.21.11 y 1.8.9, con HUD movible y opciones de rendimiento.">
+<meta name="description" content="Dark Client: launcher y cliente gratuito para Java Edition 1.21.11, 1.21.1, 1.20.1, 1.16.5 y 1.8.9, con HUD movible, cosméticos y opciones de rendimiento.">
 <style>
-  :root { --bg: #0d0d13; --panel: #171720; --line: #2a2a38; --text: #ececf4; --soft: #a9a9bd; --accent: #a56bff; }
+  :root { --bg: #0d0916; --side: #090610; --panel: #1d1631; --line: #2e2444; --text: #f1f0f5; --soft: #b3a9cc; --accent: #b48cff; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
-  .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
-  a { color: #c4a0ff; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  a { color: var(--accent); }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  header { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; padding: 22px 0; }
-  .brand { font-weight: 700; letter-spacing: .02em; display: flex; align-items: center; gap: 8px; }
-  .brand img { width: 40px; border: 0; margin-right: 4px; }
-  .banner { border: 0; border-radius: 12px; }
-  .get { display: inline-block; background: #7c3aed; color: #fff; font-weight: 700; text-decoration: none; padding: 14px 26px; border-radius: 10px; margin: 8px 0 12px; }
-  .get:hover { background: #8b4dff; }
-  .hash { overflow-wrap: anywhere; font-family: Consolas, monospace; font-size: 13px; color: var(--soft); }
-  .brand span { color: var(--accent); }
-  nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; }
-  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin: 48px 0 16px; max-width: 16ch; text-wrap: balance; }
-  h2 { font-size: 27px; line-height: 1.25; margin: 0 0 14px; }
-  h3 { font-size: 17px; margin: 0 0 4px; }
+  header { border-bottom: 1px solid var(--line); background: var(--side); }
+  header .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; padding: 14px 0; }
+  .brand { font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 34px; height: 34px; border: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+  nav a { color: var(--soft); text-decoration: none; }
+  nav a:hover { color: var(--text); }
+  h1 { font-size: clamp(34px, 5.4vw, 54px); line-height: 1.08; margin: 0 0 16px; text-wrap: balance; }
+  h2 { font-size: 28px; line-height: 1.25; margin: 0 0 10px; }
+  h3 { font-size: 18px; margin: 0 0 4px; }
   p { margin: 0 0 14px; max-width: 66ch; }
-  .lead { font-size: 19px; color: var(--soft); }
-  .status { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 24px 0 36px; }
-  .status p { margin: 0; }
-  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .soft { color: var(--soft); }
+  img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
   figure { margin: 0; }
   figcaption { color: var(--soft); font-size: 14px; margin-top: 8px; }
-  section { padding: 56px 0 0; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 40px; }
-  .cols p { color: var(--soft); margin: 0; }
-  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; align-items: start; margin-top: 28px; }
-  .english { background: var(--panel); border-radius: 10px; padding: 30px; margin-top: 64px; }
+  .top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 48px; align-items: center; padding: 56px 0 40px; }
+  .get { display: inline-block; background: #8b4dff; color: #ffffff; font-weight: 700; text-decoration: none; padding: 14px 24px; border-radius: 6px; margin: 8px 0 10px; }
+  .hash { overflow-wrap: anywhere; font-family: Consolas, monospace; font-size: 13px; color: var(--soft); }
+  .know { border-block: 1px solid var(--line); padding: 20px 0; }
+  .know p:last-child { margin: 0; }
+  section { padding: 64px 0 0; }
+  .row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 40px; align-items: center; margin-top: 40px; }
+  .row.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .row.flip > :first-child { order: 2; }
+  .row p { color: var(--soft); }
+  .table { overflow-x: auto; margin-top: 20px; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 16px; }
+  th, td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { color: var(--soft); font-weight: 600; }
   .english ul { margin: 0; padding-left: 20px; }
   .english li { margin-bottom: 8px; max-width: 70ch; }
-  footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 24px 0 48px; color: var(--soft); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); margin-top: 72px; padding: 24px 0 48px; color: var(--soft); font-size: 14px; }
+  @media (max-width: 800px) { .top, .row, .row.flip { grid-template-columns: minmax(0, 1fr); } .row.flip > :first-child { order: 0; } .top { padding-top: 36px; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand"><img src="icono.png" width="40" height="40" alt=""><span>DARK</span> CLIENT</div>
-    <nav>
-      <a href="#funciones">Funciones</a>
-      <a href="#cuenta">Tu cuenta</a>
-      <a href="#english" lang="en">English</a>
-    </nav>
-  </header>
+<header><div class="wrap">
+  <div class="brand"><img src="icono.png" alt="">Dark Client</div>
+  <nav><a href="#juego">En el juego</a><a href="#versiones">Versiones</a><a href="celular.html">Celular</a><a href="#cuenta">Tu cuenta</a><a href="#english" lang="en">English</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1>Dark Client 1.0</h1>
+      <p class="soft">Launcher y cliente gratuito para Minecraft Java en Windows de 64 bits. HUD movible, 262 cosméticos y los mods que tú elijas.</p>
+      <p><a class="get" href="DarkClient.exe" download>Descargar para Windows</a><br><span class="soft">9 MB. Se instala una vez y se actualiza sola.</span></p>
+      <p><a href="celular.html">Cómo usarlo en Android, iPhone y iPad</a></p>
+    </div>
+    <figure><img src="app.png" width="1120" height="696" alt="Portada de la app con el botón Instalar, tus versiones y los servidores destacados"></figure>
+  </div>
+  <div class="know">
+    <p><strong>Versión de prueba.</strong> El inicio de sesión propio está pendiente de aprobación. Mientras tanto, instala el launcher oficial, inicia sesión allí, ciérralo y activa en Dark Client <strong>Ajustes → Jugar con el launcher oficial de Minecraft</strong>.</p>
+    <p>La app no tiene firma digital, así que Windows puede mostrar un aviso al abrirla. Comprueba que la descargaste de esta página. Huella SHA-256: <span class="hash">6A167BFC116BEEA0E5C33FBAA10047B42D6A71B47C5D981F2867A56963CFD4F9</span></p>
+  </div>
 
-  <main>
-    <img class="banner" src="banner.jpg" width="1920" height="640" alt="Dark Client">
-    <h1>Tu HUD, tus ajustes, más FPS</h1>
-    <p class="lead">Dark Client es un launcher y cliente gratuito para Java Edition 1.21.11 y 1.8.9 en Windows de 64 bits. Instala el juego, inicia sesión con tu cuenta de Microsoft y lo abre.</p>
-    <p><a class="get" href="DarkClient.exe" download>Descargar Dark Client 0.9</a><br>Windows 10 u 11 de 64 bits. Ocupa 8 MB; el juego se descarga después. Se instala una vez y se actualiza sola.</p>
-    <div class="status"><p><strong>Versión de prueba.</strong> El inicio de sesión propio está pendiente de aprobación. Mientras tanto, instala el launcher oficial, inicia sesión allí, ciérralo y activa en Dark Client <strong>Ajustes → Jugar con el launcher oficial de Minecraft</strong>.</p></div>
-    <p>La app no tiene firma digital, así que Windows puede mostrar un aviso al abrirla. Comprueba que la descargaste de esta página. Huella SHA-256:<br><span class="hash">380571ECA77AFA1057DE1F90F5F403A510F541296A7437CA6000AA8009193051</span></p>
-    <figure>
-      <img src="juego.png" width="854" height="480" alt="Partida con el HUD de Dark Client: FPS, coordenadas, teclas, CPS, efectos y armadura">
-      <figcaption>HUD de Dark Client en una partida de un jugador.</figcaption>
-    </figure>
+  <section id="juego">
+    <h2>En el juego</h2>
+    <p class="soft">Shift derecho abre el menú. Cada módulo se enciende, se apaga y se ajusta por separado.</p>
+    <div class="row"><figure><img src="inicio.png" width="854" height="480" alt="Menú principal de Dark Client con el botón Continuar, tus mundos y tus servidores"></figure><div><h3>Menú principal propio</h3><p>Sigue tu último mundo con un clic o entra directo a un servidor. El fondo se mueve con el ratón y puedes elegir entre seis o, en la 1.21.11, poner tu imagen.</p></div></div>
+    <div class="row flip"><figure><img src="pausa.png" width="854" height="480" alt="Menú de Esc de Dark Client con el jugador y sus cosméticos"></figure><div><h3>Menú de Esc propio</h3><p>Módulos, vestuario, mods y opciones en un solo panel, con tu jugador al lado y los datos del servidor donde estás.</p></div></div>
+    <div class="row"><figure><img src="premium.png" width="854" height="480" alt="Jugador con un conjunto de cosméticos premium"></figure><div><h3>262 cosméticos</h3><p>Capas, alas, sombreros, trajes, mascotas, auras, bailes y más, dibujados para Dark Client. Los ven los demás jugadores que usan el cliente.</p><p>55 son premium y cuestan 6 $ cada uno. Los vende y los activa el dueño de Dark Client, fuera de la app. Todos los demás son gratis.</p></div></div>
+    <div class="row flip"><figure><img src="vestuario.png" width="854" height="480" alt="Vestuario con la lista de cosméticos y el jugador en 3D"></figure><div><h3>Vestuario</h3><p>Pruébate todo sobre tu propio jugador, guarda favoritos y cámbiate sin salir de la partida.</p></div></div>
+    <div class="row"><figure><img src="menu.png" width="854" height="480" alt="Menú de módulos con buscador y categorías"></figure><div><h3>Módulos</h3><p>FPS, coordenadas, teclas, CPS, armadura, efectos, zoom, mira y más. El módulo Servidor muestra dónde estás jugando y su IP.</p></div></div>
+    <div class="row flip"><figure><img src="tab.png" width="854" height="480" alt="Lista de jugadores con el logo del cliente junto al nombre"></figure><div><h3>Logo en la lista de jugadores</h3><p>Al abrir el Tab ves quién usa Dark Client y quién usa Eon Client. En Windows, Discord puede mostrar el servidor en el que juegas.</p></div></div>
+  </section>
 
-    <section id="funciones">
-      <h2>64 módulos que enciendes y apagas</h2>
-      <div class="cols">
-        <div><h3>HUD movible</h3><p>FPS, coordenadas, teclas, CPS, ping, armadura, efectos, brújula y más. Arrastra cada elemento y cambia su tamaño y color.</p></div>
-        <div><h3>Rendimiento</h3><p>Gráficos rápidos, menos mobs ocultos en pantalla y límite de FPS en segundo plano. Al apagar «Más FPS» vuelven tus gráficos.</p></div>
-        <div><h3>Visual</h3><p>Zoom, mira personalizada, borde de bloque, hora del cielo y brillo.</p></div>
-        <div><h3>Menús propios</h3><p>Menú principal, pausa, servidores y fondos. También puedes poner tu propia imagen.</p></div>
-        <div><h3>207 cosméticos</h3><p>Capas que ondean, alas que se mueven, auras, trajes, mascotas, bailes y más. Los ven también los demás jugadores con Dark Client.</p></div>
-        <div><h3>Más versiones y mods</h3><p>Añade otras versiones desde la 1.7.10 y busca mods, texturas y shaders de Modrinth en la app.</p></div>
-      </div>
-      <p style="margin-top:24px">Los 64 módulos, los menús propios y los cosméticos están en la 1.21.11. La 1.8.9 tiene 31 módulos. Las versiones que añadas no llevan el HUD.</p>
-      <div class="shots">
-        <figure>
-          <img src="fondos.png" width="854" height="480" alt="Pantalla para elegir el fondo de los menús de Dark Client">
-          <figcaption>Fondos para los menús de la 1.21.11.</figcaption>
-        </figure>
-        <figure>
-          <img src="vestuario.png" width="854" height="480" alt="Vestuario de Dark Client con las capas">
-          <figcaption>Vestuario de la 1.21.11.</figcaption>
-        </figure>
-        <figure>
-          <img src="pausa.png" width="854" height="480" alt="Menú de pausa de Dark Client con el jugador a la derecha">
-          <figcaption>Menú de pausa.</figcaption>
-        </figure>
-        <figure>
-          <img src="mods.png" width="854" height="480" alt="Lista de mods instalados dentro del juego">
-          <figcaption>Tus mods, dentro del juego.</figcaption>
-        </figure>
-        <figure>
-          <img src="menu.png" width="854" height="480" alt="Menú de módulos de Dark Client con iconos y favoritos">
-          <figcaption>El menú se abre con Shift derecho.</figcaption>
-        </figure>
-        <figure>
-          <img src="app.png" width="1120" height="680" alt="Ventana de la app con el botón Instalar y las versiones 1.21.11 y 1.8.9">
-          <figcaption>La app para Windows.</figcaption>
-        </figure>
-      </div>
-    </section>
+  <section id="versiones">
+    <h2>Versiones</h2>
+    <p class="soft">Al instalar una versión eliges qué mods de Modrinth quieres. Los publican sus autores y los puedes quitar cuando quieras.</p>
+    <div class="table"><table>
+      <thead><tr><th>Minecraft</th><th>Cargador</th><th>Qué trae Dark Client</th></tr></thead>
+      <tbody>
+        <tr><td>1.21.11</td><td>Fabric</td><td>Todo: 66 módulos, menús propios, cosméticos, minimapa y waypoints</td></tr>
+        <tr><td>1.21.1, 1.20.1 y 1.16.5</td><td>Fabric</td><td>34 módulos, menú principal y de Esc, cosméticos y logo en el Tab</td></tr>
+        <tr><td>1.8.9</td><td>Forge</td><td>33 módulos y menús propios, sin cosméticos</td></tr>
+        <tr><td>Otras, desde la 1.7.10</td><td>Fabric desde la 1.14</td><td>Solo la app: las instala y les pone mods</td></tr>
+      </tbody>
+    </table></div>
+    <div class="row"><figure><img src="mods.png" width="1120" height="696" alt="Ventana para elegir los mods al instalar una versión"></figure><div><h3>Tú eliges los mods</h3><p>Sodium, Lithium, Iris y otros en una sola lista. También puedes buscar cualquier mod, textura o shader desde la app.</p></div></div>
+  </section>
 
-    <section id="cuenta">
-      <h2>Necesitas tener el juego comprado</h2>
-      <p>Dark Client comprueba que tu cuenta de Microsoft tiene Java Edition antes de dejarte jugar. No sirve para jugar sin comprarlo.</p>
-      <p>La contraseña se escribe solo en la página de Microsoft: la app no la ve. La sesión se guarda cifrada en tu PC. Sin internet, solo puede jugar una cuenta que ya se comprobó en ese mismo PC.</p>
-      <p>Para que otros vean tus cosméticos, el juego envía a nuestro servidor el identificador público de tu cuenta de Minecraft y lo que llevas puesto, y pregunta por los jugadores que tienes cerca. Puedes apagarlo en el módulo Cosméticos.</p>
-      <p>Los archivos del juego se descargan de los servidores oficiales de Mojang. Fabric, Forge y Java se descargan de los sitios de sus proyectos.</p>
-    </section>
+  <section id="cuenta">
+    <h2>Necesitas tener el juego comprado</h2>
+    <p>Dark Client comprueba que tu cuenta de Microsoft tiene Java Edition antes de dejarte jugar. No sirve para jugar sin comprarlo.</p>
+    <p>La contraseña se escribe solo en la página de Microsoft: la app no la ve. La sesión se guarda cifrada en tu PC. Sin internet, solo puede jugar una cuenta que ya se comprobó en ese mismo PC.</p>
+    <p>Para que otros vean tus cosméticos y tu logo, el juego envía a nuestro servidor el identificador público de tu cuenta de Minecraft y lo que llevas puesto, y pregunta por los jugadores que están en tu servidor. Puedes apagarlo en el módulo Cosméticos.</p>
+    <p>Los archivos del juego se descargan de los servidores oficiales de Mojang. Fabric, Forge y Java se descargan de los sitios de sus proyectos.</p>
+  </section>
 
-    <section class="english" id="english" lang="en">
-      <h2>About Dark Client</h2>
-      <p>Dark Client is a free Windows launcher and client mod for Java Edition 1.21.11 and 1.8.9. It adds a movable HUD, zoom, cosmetics, custom menus and performance options.</p>
-      <ul>
-        <li>Players sign in with their own Microsoft account. The app never sees the password.</li>
-        <li>The app checks that the account owns Java Edition before the game can start.</li>
-        <li>Without an internet connection, only an account already verified on that computer can start the game.</li>
-        <li>Game files come from Mojang's official servers. Dark Client does not host or redistribute them.</li>
-        <li>To show cosmetics to other players, the game sends the public Minecraft account ID and the worn cosmetics to our server. Players can turn this off.</li>
-        <li>The session is stored encrypted on the player's computer.</li>
-      </ul>
-    </section>
-  </main>
-
-  <footer>
-    <p>Responsable de Dark Client: mxsvortex67-jpg. Contacto: <a href="mailto:vistasparatiktoky1@gmail.com">vistasparatiktoky1@gmail.com</a></p>
-    <p lang="en">Dark Client is published by mxsvortex67-jpg, who is solely responsible for it. Contact: <a href="mailto:vistasparatiktoky1@gmail.com">vistasparatiktoky1@gmail.com</a></p>
-    <p lang="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
-    <p>Dark Client no es un producto oficial de Minecraft y no está aprobado por Mojang o Microsoft ni asociado con ellos.</p>
-  </footer>
-</div>
+  <section class="english" id="english" lang="en">
+    <h2>About Dark Client</h2>
+    <p>Dark Client is a free Windows launcher and client mod for Java Edition 1.21.11, 1.21.1, 1.20.1, 1.16.5 and 1.8.9. It adds a movable HUD, zoom, cosmetics, custom menus and performance options. Some cosmetics are paid.</p>
+    <ul>
+      <li>Players sign in with their own Microsoft account. The app never sees the password.</li>
+      <li>The app checks that the account owns Java Edition before the game can start.</li>
+      <li>Without an internet connection, only an account already verified on that computer can start the game.</li>
+      <li>The session is stored encrypted on the player's computer.</li>
+      <li>Game files come from Mojang's official servers. Dark Client does not host or redistribute them.</li>
+      <li>To show cosmetics and logos to other players, the game sends the public Minecraft account ID and the worn cosmetics to our server. Players can turn this off.</li>
+    </ul>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p>Responsable de Dark Client: mxsvortex67-jpg. Contacto: <a href="mailto:vistasparatiktoky1@gmail.com">vistasparatiktoky1@gmail.com</a></p>
+  <p lang="en">Dark Client is published by mxsvortex67-jpg, who is solely responsible for it. Contact: <a href="mailto:vistasparatiktoky1@gmail.com">vistasparatiktoky1@gmail.com</a></p>
+  <p lang="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+  <p>Dark Client no es un producto oficial de Minecraft y no está aprobado por Mojang o Microsoft ni asociado con ellos.</p>
+</div></footer>
 </body>
 </html>
