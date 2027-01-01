@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dark Client</title>
-<meta name="description" content="Dark Client: launcher y cliente gratuito para Java Edition 1.8.9, con HUD movible y opciones de rendimiento.">
+<link rel="icon" type="image/png" href="icono.png">
+<meta property="og:title" content="Dark Client">
+<meta property="og:image" content="https://mxsvortex67-jpg.github.io/darkclient/banner.jpg">
+<meta name="description" content="Dark Client: launcher y cliente gratuito para Java Edition 1.21.11 y 1.8.9, con HUD movible y opciones de rendimiento.">
 <style>
   :root { --bg: #0d0d13; --panel: #171720; --line: #2a2a38; --text: #ececf4; --soft: #a9a9bd; --accent: #a56bff; }
   * { box-sizing: border-box; }
@@ -13,7 +16,12 @@
   a { color: #c4a0ff; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   header { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; padding: 22px 0; }
-  .brand { font-weight: 700; letter-spacing: .02em; }
+  .brand { font-weight: 700; letter-spacing: .02em; display: flex; align-items: center; gap: 8px; }
+  .brand img { width: 40px; border: 0; margin-right: 4px; }
+  .banner { border: 0; border-radius: 12px; }
+  .get { display: inline-block; background: #7c3aed; color: #fff; font-weight: 700; text-decoration: none; padding: 14px 26px; border-radius: 10px; margin: 8px 0 12px; }
+  .get:hover { background: #8b4dff; }
+  .hash { overflow-wrap: anywhere; font-family: Consolas, monospace; font-size: 13px; color: var(--soft); }
   .brand span { color: var(--accent); }
   nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; }
   h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin: 48px 0 16px; max-width: 16ch; text-wrap: balance; }
@@ -39,7 +47,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><span>DARK</span> CLIENT</div>
+    <div class="brand"><img src="icono.png" width="40" height="40" alt=""><span>DARK</span> CLIENT</div>
     <nav>
       <a href="#funciones">Funciones</a>
       <a href="#cuenta">Tu cuenta</a>
@@ -48,9 +56,12 @@
   </header>
 
   <main>
+    <img class="banner" src="banner.jpg" width="1920" height="640" alt="Dark Client">
     <h1>Tu HUD, tus ajustes, más FPS</h1>
-    <p class="lead">Dark Client es un launcher y cliente gratuito para Java Edition 1.8.9 en Windows de 64 bits. Instala el juego, inicia sesión con tu cuenta de Microsoft y lo abre.</p>
-    <div class="status"><p><strong>En desarrollo.</strong> La descarga se publicará aquí cuando se apruebe el inicio de sesión de la app.</p></div>
+    <p class="lead">Dark Client es un launcher y cliente gratuito para Java Edition 1.21.11 y 1.8.9 en Windows de 64 bits. Instala el juego, inicia sesión con tu cuenta de Microsoft y lo abre.</p>
+    <p><a class="get" href="DarkClient-0.6.1.exe" download>Descargar Dark Client 0.6.1</a><br>Windows 10 u 11 de 64 bits. Menos de 1 MB; el juego se descarga después.</p>
+    <div class="status"><p><strong>Versión de prueba.</strong> El inicio de sesión propio está pendiente de aprobación. Mientras tanto, instala el launcher oficial, inicia sesión allí, ciérralo y activa en Dark Client <strong>Ajustes → Jugar con el launcher oficial de Minecraft</strong>.</p></div>
+    <p>La app no tiene firma digital, así que Windows puede mostrar un aviso al abrirla. Comprueba que la descargaste de esta página. Huella SHA-256:<br><span class="hash">1F4F3D85FCBB421779CE477C26CC4FA6FB8B445CE69DEEBD7B6B5C849DBF4EAD</span></p>
     <figure>
       <img src="juego.png" width="854" height="480" alt="Partida con el HUD de Dark Client: FPS, coordenadas, teclas, CPS, efectos y armadura">
       <figcaption>HUD de Dark Client en una partida de un jugador.</figcaption>
@@ -69,7 +80,7 @@
           <figcaption>El menú se abre con Shift derecho.</figcaption>
         </figure>
         <figure>
-          <img src="app.png" width="880" height="540" alt="Ventana de la app con los botones Iniciar sesión con Microsoft e Instalar">
+          <img src="app.png" width="1120" height="680" alt="Ventana de la app con el botón Instalar y las versiones 1.21.11 y 1.8.9">
           <figcaption>La app para Windows.</figcaption>
         </figure>
       </div>
@@ -79,12 +90,12 @@
       <h2>Necesitas tener el juego comprado</h2>
       <p>Dark Client comprueba que tu cuenta de Microsoft tiene Java Edition antes de dejarte jugar. No sirve para jugar sin comprarlo.</p>
       <p>La contraseña se escribe solo en la página de Microsoft: la app no la ve. La sesión se guarda cifrada en tu PC. Sin internet, solo puede jugar una cuenta que ya se comprobó en ese mismo PC.</p>
-      <p>Los archivos del juego se descargan de los servidores oficiales de Mojang. Forge y Java se descargan de los sitios de sus proyectos.</p>
+      <p>Los archivos del juego se descargan de los servidores oficiales de Mojang. Fabric, Forge y Java se descargan de los sitios de sus proyectos.</p>
     </section>
 
     <section class="english" id="english" lang="en">
       <h2>About Dark Client</h2>
-      <p>Dark Client is a free Windows launcher and client mod for Java Edition 1.8.9. It adds a movable HUD, zoom and performance options.</p>
+      <p>Dark Client is a free Windows launcher and client mod for Java Edition 1.21.11 and 1.8.9. It adds a movable HUD, zoom and performance options.</p>
       <ul>
         <li>Players sign in with their own Microsoft account. The app never sees the password.</li>
         <li>The app checks that the account owns Java Edition before the game can start.</li>
